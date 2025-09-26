@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sistem Antrian Kasir — Queue & Stack (Final)</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="brand">
+                <div class="logo">☕</div>
+                <div class="brand-text">
+                    <h1>SISTEM ANTRIAN KASIR</h1>
+                    <div class="meta">Queue • Stack • Struk • Riwayat</div>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div id="liveClock" class="clock">—</div>
+
+                <div class="mini-live">
+                    <div class="mini">
+                        <div class="mini-title">Antrian (FIFO)</div>
+                        <div id="miniQueue" class="mini-row"></div>
+                    </div>
+                    <div class="mini">
+                        <div class="mini-title">Stack (LIFO)</div>
+                        <div id="miniStack" class="mini-row"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav">
+            <button class="nav-btn active" data-target="menuPage">Menu</button>
+            <button class="nav-btn" data-target="ordersPage">Struk & Riwayat</button>
+            <button class="nav-btn" data-target="dashboardPage">Dashboard</button>
+        </nav>
+
+        <main class="main-grid">
+            <section id="menuPage" class="page">
+                <div class="panel">
+                    <div class="panel-left">
+                        <h2>Input Pesanan</h2>
+                        <label>Nama Kasir</label>
+                        <input id="namaKasir" type="text" value="Kasir A" />
+
+                        <label>Nama Pembeli</label>
+                        <input id="namaPembeli" type="text" placeholder="Isi nama pembeli..." />
+
+                        <div class="controls">
+                            <button id="addOrderBtn" class="btn primary">➕ Tambah Antrian</button>
+                            <button id="serveBtn" class="btn success">✅ Layani (Dequeue)</button>
+                            <button id="cancelBtn" class="btn warn">❌ Batal (Push ke Stack)</button>
+                            <button id="undoCancel" class="btn ghost">↩️ Undo Batal (Pop)</button>
+                        </div>
+
+                        <h3>Struk Preview</h3>
+                        <div class="receipt" id="receiptPanel"><pre id="receiptPre">Belum ada struk.</pre></div>
+                        <div class="small-actions">
+                            <button id="printReceipt" class="btn">🖨️ Cetak Struk</button>
+                            </div>
+
+                        <h2 style="margin-top:18px">Menu Cafe (Pilih untuk membuat struk)</h2>
+                        <div id="menuList" class="menu-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ordersPage" class="page" style="display:none">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Struk & Riwayat Pemesanan</h2>
+                            <div class="meta-muted">Pilih struk untuk melihat detail. Riwayat tersimpan pada localStorage.</div>
+                        </div>
+                        <div class="panel-actions">
+                            <button class="btn" id="backToMenu">◀ Kembali</button>
+                        </div>
+                    </div>
+
+                    <div class="two-windows">
+                        <div class="window">
+                            <h3>Struk Terpilih</h3>
+                            <div id="selectedReceipt" class="receipt"><pre>Belum ada struk dipilih.</pre></div>
+                        </div>
+
+                        <div class="window">
+                            <h3>Riwayat (Terakhir → Terlama)</h3>
+                            <div id="history" class="history"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dashboardPage" class="page" style="display:none">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Dashboard Live</h2>
+                            <div class="meta-muted">Visualisasi Queue (FIFO) & Stack (LIFO).</div>
+                        </div>
+                        <div class="panel-actions">
+                            <button class="btn" id="backToMenu2">◀ Kembali</button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card wide-queue">
+                            <h3>Visual Queue (FIFO)</h3>
+                            <div id="queueWrap" class="queue-wrap"></div>
+                            <div class="queue-stats">
+                                Front: <span id="frontIdx">-</span> &nbsp; Rear: <span id="rearIdx">-</span> &nbsp; Count: <b id="countLabel">0</b>
+                            </div>
+                        </div>
+
+                        <div class="card narrow-stack">
+                            <h3>Visual Stack (LIFO)</h3>
+                            <div id="stackWrap" class="stack-wrap"></div>
+                            <div style="margin-top:8px;text-align:right">
+                                <button id="clearStack" class="btn ghost">Kosongkan Stack</button>
+                            </div>
+                        </div>
+
+                        <div class="card wide">
+                            <h3>Informasi Ringkas</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-title">Total Pendapatan</div>
+                                    <div id="totalLabel" class="info-value">Rp 0</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-title">Kapasitas Antrian</div>
+                                    <div class="info-value" id="capLabel">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="foot">
+            <small>Demo Sistem Antrian — Queue (FIFO) & Stack (LIFO) — Versi Final</small>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
